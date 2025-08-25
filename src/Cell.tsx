@@ -1,4 +1,4 @@
-import type { Piece } from "./types";
+import type { Piece } from "./board";
 
 export interface CellProps {
   piece: Piece | null;
