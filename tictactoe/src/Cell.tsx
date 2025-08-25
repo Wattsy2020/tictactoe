@@ -1,18 +1,20 @@
-import type { piece } from "./types";
+import type { Piece } from "./types";
 
 export interface CellProps {
-  piece: piece | null;
+  piece: Piece | null;
+  setCell: () => void;
 }
 
-export function Cell({ piece }: CellProps) {
+export function Cell({ piece, setCell }: CellProps) {
   return (
     <div
       style={{
-        padding: "8px",
         fontSize: "24px",
         border: "2px solid black",
-        width: "32px",
+        width: "36px",
+        height: "36px",
       }}
+      onClick={setCell}
     >
       {piece ?? " "}
     </div>

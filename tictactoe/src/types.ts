@@ -1,1 +1,1 @@
-export type piece = "O" | "X";
+export type Piece = "O" | "X";
