@@ -5,6 +5,16 @@ import { Cell } from "./Cell";
 
 type Board = (Piece | null)[][];
 
+/**
+ * Use this to get a copy of the empty board
+ * So that changes to the board don't affect any future empty boards
+ */
+const getEmptyBoard = (): Board => [
+  [null, null, null],
+  [null, null, null],
+  [null, null, null],
+];
+
 const range = (numItems: number) => [...Array(numItems).keys()];
 
 const getCols = (board: Board) =>
@@ -27,11 +37,7 @@ const boardIsWon = (board: Board): boolean =>
   getDiagonals(board).some(groupIsWon);
 
 function App() {
-  const [board, setBoard] = useState<Board>([
-    [null, null, null],
-    [null, null, null],
-    [null, null, null],
-  ]);
+  const [board, setBoard] = useState<Board>(getEmptyBoard());
 
   const numExtraOs = board
     .flat()
@@ -52,8 +58,21 @@ function App() {
   };
 
   return (
-    <>
-      {isWon && <h1>{currentPiece} won the Game!</h1>}
+    <div
+      style={{ display: "flex", flexDirection: "column", alignItems: "center" }}
+    >
+      {isWon && (
+        <div style={{ paddingBottom: "16px" }}>
+          <h1>{currentPiece} won the Game!</h1>
+          <button
+            onClick={() => {
+              setBoard(getEmptyBoard());
+            }}
+          >
+            New Game
+          </button>
+        </div>
+      )}
       <div
         style={{
           display: "flex",
@@ -68,13 +87,15 @@ function App() {
               <Cell
                 key={`board-cell-${rowNum}-${colNum}`}
                 piece={cell}
-                setCell={() => setCell(rowNum, colNum)}
+                setCell={() => {
+                  setCell(rowNum, colNum);
+                }}
               />
             ))}
           </div>
         ))}
       </div>
-    </>
+    </div>
   );
 }
 
