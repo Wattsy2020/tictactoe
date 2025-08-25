@@ -47,12 +47,15 @@ function App() {
     );
   const currentPiece = numExtraOs === 0 ? "X" : "O";
   const nextPiece = currentPiece === "X" ? "O" : "X";
+
   const isWon = boardIsWon(board);
+  const isTie = board.flat().every((piece) => piece !== null) && !isWon;
+  const gameStatus = isWon ? "Won" : isTie ? "Tie" : "Inprogress";
 
   const setCell = (row: number, col: number) => {
-    if (isWon || board[row][col] !== null) return;
+    if (gameStatus !== "Inprogress" || board[row][col] !== null) return;
 
-    const newBoard = board.slice();
+    const newBoard = structuredClone(board);
     newBoard[row][col] = nextPiece;
     setBoard(newBoard);
   };
@@ -61,9 +64,11 @@ function App() {
     <div
       style={{ display: "flex", flexDirection: "column", alignItems: "center" }}
     >
-      {isWon && (
+      {gameStatus !== "Inprogress" && (
         <div style={{ paddingBottom: "16px" }}>
-          <h1>{currentPiece} won the Game!</h1>
+          <h1>
+            {gameStatus === "Won" ? `${currentPiece} won the Game!` : "Tie"}
+          </h1>
           <button
             onClick={() => {
               setBoard(getEmptyBoard());
